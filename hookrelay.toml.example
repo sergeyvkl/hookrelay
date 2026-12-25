@@ -1,0 +1,19 @@
+# Скопируйте в hookrelay.toml. Секреты задаются переменными окружения:
+# HOOKRELAY_ADMIN_TOKEN (обязательно, от 16 символов) и те, что названы в secret_env.
+listen = "127.0.0.1:8080"
+database = "hookrelay.db"
+
+[delivery]
+timeout_ms = 10000
+max_attempts = 10
+retry_ms = 5000        # пауза после первой неудачи, дальше удваивается
+max_retry_ms = 3600000
+parallel = 8
+keep_days = 7          # сколько хранить доставленные события
+
+# Вебхуки принимаются на POST /in/github
+[sources.github]
+target = "http://127.0.0.1:3000/webhooks/github"
+secret_env = "GITHUB_WEBHOOK_SECRET"
+signature_header = "x-hub-signature-256"
+id_header = "x-github-delivery"
